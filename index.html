@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Quest Plus Premium</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a, #312e81, #7c3aed);
+      position: relative;
+    }
+
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      opacity: .5;
+      animation: floatParticle linear infinite;
+    }
+
+    @keyframes floatParticle {
+      from {
+        transform: translateY(100vh);
+      }
+
+      to {
+        transform: translateY(-100vh);
+      }
+    }
+
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      animation: float 8s infinite ease-in-out;
+    }
+
+    .circle:nth-child(2) {
+      width: 250px;
+      height: 250px;
+      top: 5%;
+      left: 5%;
+    }
+
+    .circle:nth-child(3) {
+      width: 350px;
+      height: 350px;
+      bottom: -100px;
+      right: -100px;
+    }
+
+    .circle:nth-child(4) {
+      width: 180px;
+      height: 180px;
+      bottom: 15%;
+      left: 15%;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-25px);
+      }
+
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    .game-container {
+      position: relative;
+      z-index: 2;
+      width: 90%;
+      max-width: 900px;
+      padding: 35px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, .12);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .2);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .4);
+      text-align: center;
+      color: white;
+    }
+
+    h1 {
+      font-size: 38px;
+      font-weight: 800;
+      background: linear-gradient(45deg, #00f5ff, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #ddd;
+      margin-bottom: 20px;
+      font-size: 15px;
+    }
+
+    input[type=text] {
+      width: 260px;
+      padding: 14px;
+      border: none;
+      outline: none;
+      border-radius: 15px;
+      font-size: 17px;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 15px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(45deg, #06b6d4, #3b82f6, #8b5cf6);
+      color: white;
+      transition: .3s;
+    }
+
+    button:hover {
+      transform: scale(1.06);
+    }
+
+    .mode-label {
+      color: #ccc;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .mode-grid {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .mode-btn {
+      padding: 10px 0;
+      width: 150px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, .3);
+      background: rgba(255, 255, 255, .1);
+      color: white;
+      transition: .3s;
+    }
+
+    .mode-btn:hover {
+      transform: scale(1.04);
+      background: rgba(255, 255, 255, .2);
+    }
+
+    .mode-btn.active {
+      border-color: #00f5ff;
+      background: rgba(0, 245, 255, .15);
+      color: #00f5ff;
+    }
+
+    .mode-btn .mode-icon {
+      font-size: 22px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, .15);
+      border: 1px solid rgba(255, 255, 255, .2);
+      padding: 12px;
+      border-radius: 18px;
+      width: 130px;
+      font-weight: bold;
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-4px);
+    }
+
+    .time-bar {
+      width: 100%;
+      height: 16px;
+      background: rgba(255, 255, 255, .2);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    #timeProgress {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #00ff88, #00c6ff);
+      transition: 1s linear;
+    }
+
+    #comboText {
+      height: 28px;
+      font-size: 20px;
+      font-weight: bold;
+      color: gold;
+      margin-bottom: 8px;
+    }
+
+    .badge-mode {
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      border: 1px solid;
+    }
+
+    .badge-mtk {
+      background: rgba(99, 153, 34, .2);
+      color: #97C459;
+      border-color: #97C459;
+    }
+
+    .badge-indo {
+      background: rgba(55, 138, 221, .2);
+      color: #85B7EB;
+      border-color: #85B7EB;
+    }
+
+    .badge-campuran {
+      background: rgba(127, 119, 221, .2);
+      color: #AFA9EC;
+      border-color: #AFA9EC;
+    }
+
+    .question-box {
+      background: white;
+      color: #111;
+      padding: 20px 30px;
+      border-radius: 22px;
+      font-size: 26px;
+      font-weight: bold;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+      margin-bottom: 18px;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .message {
+      font-size: 18px;
+      font-weight: bold;
+      min-height: 28px;
+      margin-top: 12px;
+    }
+
+    .correct {
+      color: #00ff99;
+      animation: pop .3s;
+    }
+
+    .wrong {
+      color: #ff4d4d;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(.5);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .high-score {
+      padding: 14px;
+      margin-top: 18px;
+      border-radius: 14px;
+      background: rgba(255, 215, 0, .15);
+      border: 1px solid gold;
+      font-size: 20px;
+      font-weight: bold;
+      color: gold;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media(max-width:600px) {
+      h1 {
+        font-size: 26px;
+      }
+
+      .question-box {
+        font-size: 18px;
+      }
+
+      .stats {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .mode-btn {
+        width: 120px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="particles"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+
+  <div class="game-container">
+
+    <!-- START SCREEN -->
+    <div id="startScreen">
+      <h1>Math Quest Plus Premium</h1>
+      <p class="subtitle">Game Edukasi — Pilih Mode Bermain</p>
+      <input type="text" id="playerName" placeholder="Masukkan Nama Pemain"><br>
+      <p class="mode-label">Pilih Mode Soal:</p>
+      <div class="mode-grid">
+        <button class="mode-btn active" onclick="selectMode('mtk', this)">
+          <span class="mode-icon"></span>Matematika
+        </button>
+        <button class="mode-btn" onclick="selectMode('indo', this)">
+          <span class="mode-icon"></span>Bahasa Indonesia
+        </button>
+        <button class="mode-btn" onclick="selectMode('campuran', this)">
+          <span class="mode-icon"></span>Campuran
+        </button>
+      </div>
+      <button onclick="startGame()">Mulai Game</button>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="gameScreen" class="hidden">
+      <h1>Math Quest Plus Premium</h1>
+      <div class="stats">
+        <div class="stat-box">Pemain<br><span id="playerDisplay">-</span></div>
+        <div class="stat-box">Mode<br><span id="modeDisplay">-</span></div>
+        <div class="stat-box">Skor<br><span id="score">0</span></div>
+        <div class="stat-box">Nyawa<br><span id="lives">3</span></div>
+        <div class="stat-box">Waktu<br><span id="time">60</span></div>
+      </div>
+      <div class="time-bar">
+        <div id="timeProgress"></div>
+      </div>
+      <div id="comboText"></div>
+      <div id="badgeKategori"></div>
+      <div class="question-box" id="question">Pertanyaan</div>
+      <input type="text" id="answer" placeholder="Masukkan Jawaban"><br>
+      <button onclick="checkAnswer()">Jawab</button>
+      <div class="message" id="message"></div>
+    </div>
+
+    <!-- END SCREEN -->
+    <div id="endScreen" class="hidden">
+      <h1>Game Selesai</h1>
+      <p>Pemain:</p>
+      <h2 id="finalPlayer"></h2><br>
+      <p>Mode: <strong id="finalMode"></strong></p><br>
+      <p>Skor Akhir:</p>
+      <h2 id="finalScore">0</h2>
+      <div class="high-score">High Score: <span id="highScore">0</span></div><br>
+      <button onclick="restartGame()">Main Lagi</button>
+    </div>
+
+  </div>
+
+  <script>
+    let score = 0, lives = 3, timeLeft = 60, playerName = "", correctAnswer = "", timer, combo = 0, usedQuestions = [], currentMode = "mtk";
+
+    const mathQuestions = [
+      ["Hasil dari 2³ × 2² =", "32"], ["Nilai dari log₁₀(1000) =", "3"],
+      ["Jika f(x) = 2x + 5, maka f(3) =", "11"], ["Hasil dari (√16 + √9) =", "7"],
+      ["Nilai x jika 3x - 7 = 14 adalah", "7"], ["Hasil dari 5! (5 faktorial) =", "120"],
+      ["Gradien garis y = 3x - 4 adalah", "3"], ["Luas segitiga alas 10 tinggi 6 =", "30"],
+      ["Hasil dari 4² - 3² =", "7"], ["Nilai dari sin 90° =", "1"],
+      ["Hasil dari ⁴√256 =", "4"], ["Jika 2x + 3 = 11, nilai x =", "4"],
+      ["Keliling lingkaran r=7 (π=22/7) =", "44"], ["Nilai dari cos 0° =", "1"],
+      ["Hasil dari 3³ =", "27"], ["Jumlah sudut dalam segitiga (°) =", "180"],
+      ["Nilai dari tan 45° =", "1"], ["Luas persegi sisi 9 cm (cm²) =", "81"],
+      ["Hasil dari log₂(8) =", "3"], ["Jika y = x², maka y saat x=5 =", "25"],
+      ["Nilai dari 2⁵ =", "32"], ["FPB dari 24 dan 36 =", "12"],
+      ["KPK dari 4 dan 6 =", "12"], ["Suku ke-5 dari 2,4,6,8,... =", "10"],
+      ["Nilai dari √144 =", "12"], ["Hasil 15% dari 200 =", "30"],
+      ["Jika a=3, b=4, maka a²+b² =", "25"], ["Besar sudut siku-siku (°) =", "90"],
+      ["Volume kubus sisi 5 cm (cm³) =", "125"], ["Hasil dari 2 + 3 × 4 =", "14"],
+    ];
+
+    const indoQuestions = [
+      ["Surat resmi untuk keperluan kedinasan disebut surat", "dinas"],
+      ["Kalimat yang berisi perintah disebut kalimat", "imperatif"],
+      ["Teks yang menceritakan urutan kejadian disebut teks", "narasi"],
+      ["Unsur intrinsik cerpen berkaitan dengan tempat disebut", "latar"],
+      ["Kata baku dari 'sistim' adalah", "sistem"],
+      ["Kata baku dari 'apotik' adalah", "apotek"],
+      ["Kalimat pasif ditandai dengan imbuhan", "di-"],
+      ["Karya sastra berbentuk prosa panjang disebut", "novel"],
+      ["Teks yang bertujuan meyakinkan pembaca disebut teks", "persuasi"],
+      ["Kata bersinonim dengan 'bijaksana' adalah", "arif"],
+      ["Antonim dari kata 'ekspor' adalah", "impor"],
+      ["Karya tulis ilmiah singkat tentang suatu topik disebut", "makalah"],
+      ["Bagian awal teks eksposisi yang memperkenalkan topik disebut", "tesis"],
+      ["Tanda baca di akhir kalimat tanya adalah", "?"],
+      ["Kata 'merubah' yang benar adalah", "mengubah"],
+      ["Puisi bebas tidak terikat", "rima"],
+      ["Gagasan utama dalam paragraf disebut ide", "pokok"],
+      ["Surat lamaran kerja termasuk jenis surat", "resmi"],
+      ["Kata hubung yang menyatakan pertentangan adalah", "tetapi"],
+      ["Konjungsi 'sehingga' menyatakan hubungan", "akibat"],
+      ["Kata depan 'di' dan 'ke' ditulis", "terpisah"],
+      ["Singkatan gelar Sarjana Teknik adalah", "S.T."],
+      ["Paragraf dengan kalimat utama di awal disebut", "deduktif"],
+      ["Teks prosedur menjelaskan cara", "melakukan"],
+      ["Diksi adalah pilihan", "kata"],
+      ["Majas perbandingan tanpa kata penghubung disebut", "metafora"],
+      ["Kalimat dengan dua pola atau lebih disebut kalimat", "majemuk"],
+      ["Kata 'praktek' yang baku adalah", "praktik"],
+      ["Teks yang menggambarkan objek secara detail disebut teks", "deskripsi"],
+      ["Penulisan 'di sini' yang benar adalah", "di sini"],
+    ];
+
+    function selectMode(mode, el) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function startGame() {
+      playerName = document.getElementById("playerName").value.trim();
+      if (playerName === "") { alert("Masukkan nama pemain"); return; }
+      score = 0; lives = 3; timeLeft = 60; combo = 0; usedQuestions = [];
+      document.getElementById("playerDisplay").innerText = playerName;
+      const modeLabel = currentMode === "mtk" ? "Matematika" : currentMode === "indo" ? "B. Indonesia" : "Campuran";
+      document.getElementById("modeDisplay").innerText = modeLabel;
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("gameScreen").classList.remove("hidden");
+      updateStats(); generateQuestion(); clearInterval(timer);
+      timer = setInterval(function () {
+        timeLeft--; updateStats();
+        document.getElementById("timeProgress").style.width = (timeLeft / 60 * 100) + "%";
+        if (timeLeft <= 0 || lives <= 0) { endGame(); }
+      }, 1000);
+    }
+
+    function generateQuestion() {
+      let pool;
+      if (currentMode === "mtk") pool = mathQuestions;
+      else if (currentMode === "indo") pool = indoQuestions;
+      else pool = [...mathQuestions, ...indoQuestions];
+
+      let available = pool.filter(q => !usedQuestions.includes(q[0]));
+      if (available.length === 0) { usedQuestions = []; available = pool; }
+      let q = available[Math.floor(Math.random() * available.length)];
+      usedQuestions.push(q[0]);
+      correctAnswer = q[1];
+      document.getElementById("question").innerText = q[0];
+
+      const badge = document.getElementById("badgeKategori");
+      const isMtk = mathQuestions.some(m => m[0] === q[0]);
+      if (currentMode === "campuran") {
+        badge.className = "badge-mode " + (isMtk ? "badge-mtk" : "badge-indo");
+        badge.innerText = isMtk ? " Matematika" : "Bahasa Indonesia";
+      } else {
+        badge.className = "badge-mode " + (currentMode === "mtk" ? "badge-mtk" : currentMode === "indo" ? "badge-indo" : "badge-campuran");
+        badge.innerText = currentMode === "mtk" ? " Matematika" : currentMode === "indo" ? " Bahasa Indonesia" : " Campuran";
+      }
+
+      document.getElementById("answer").value = "";
+      document.getElementById("answer").focus();
+    }
+
+    function checkAnswer() {
+      let userAnswer = document.getElementById("answer").value.trim().toLowerCase();
+      let message = document.getElementById("message");
+      if (userAnswer === correctAnswer.toLowerCase()) {
+        combo++; score += 10 + (combo * 2);
+        message.innerText = "✅ Jawaban Benar!";
+        message.className = "message correct";
+        document.getElementById("comboText").innerText = combo >= 3 ? "Combo x" + combo : "";
+      } else {
+        combo = 0; lives--;
+        message.innerText = "❌ Salah! Jawaban: " + correctAnswer;
+        message.className = "message wrong";
+        document.getElementById("comboText").innerText = "";
+      }
+      updateStats();
+      if (lives <= 0) { endGame(); return; }
+      generateQuestion();
+    }
+
+    function updateStats() {
+      document.getElementById("score").innerText = score;
+      document.getElementById("lives").innerText = lives;
+      document.getElementById("time").innerText = timeLeft;
+    }
+
+    function endGame() {
+      clearInterval(timer);
+      document.getElementById("gameScreen").classList.add("hidden");
+      document.getElementById("endScreen").classList.remove("hidden");
+      document.getElementById("finalPlayer").innerText = playerName;
+      document.getElementById("finalScore").innerText = score;
+      const modeLabel = currentMode === "mtk" ? "Matematika" : currentMode === "indo" ? "Bahasa Indonesia" : "Campuran";
+      document.getElementById("finalMode").innerText = modeLabel;
+      const key = "highScore_" + currentMode;
+      let highScore = localStorage.getItem(key) || 0;
+      if (score > highScore) { localStorage.setItem(key, score); highScore = score; }
+      document.getElementById("highScore").innerText = highScore;
+    }
+
+    function restartGame() { location.reload(); }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !document.getElementById("gameScreen").classList.contains("hidden")) { checkAnswer(); }
+      if (e.key === "Enter" && !document.getElementById("startScreen").classList.contains("hidden")) { startGame(); }
+    });
+
+    for (let i = 0; i < 80; i++) {
+      let p = document.createElement("div");
+      p.classList.add("particle");
+      p.style.left = Math.random() * 100 + "%";
+      p.style.animationDuration = (8 + Math.random() * 10) + "s";
+      document.getElementById("particles").appendChild(p);
+    }
+  </script>
+</body>
+
+</html>
